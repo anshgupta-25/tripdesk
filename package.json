@@ -1,0 +1,19 @@
+{
+  "name": "tripdesk",
+  "private": true,
+  "description": "TripDesk \u2014 AI bus & train seat booking assistant (CSB312 final project)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client && npm run build --prefix server",
+    "start": "npm run start --prefix server",
+    "typecheck": "npm run typecheck --prefix server && npm run typecheck --prefix client",
+    "seed": "npm run seed --prefix server",
+    "reset": "npm run reset --prefix server",
+    "eval": "npm run eval --prefix server",
+    "compare": "npm run compare --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

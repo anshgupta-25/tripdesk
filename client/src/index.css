@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* Dark mode is toggled by adding the "dark" class to <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens — "dusk travel" theme: deep navy + sunset coral.
+ * Components use semantic names (bg-canvas, text-ink, bg-accent…) so dark mode is just
+ * a second set of variable values.
+ */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-navy: #0f1b3d;
+  --color-navy-2: #1a2a5e;
+  --color-sunset-1: #ff8a4c;
+  --color-sunset-2: #ff5e62;
+  --color-sunset-3: #d6457e;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Inter Variable", ui-sans-serif, sans-serif;
+}
+
+:root {
+  --canvas: #f5f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --line: #e2e6f0;
+  --line-strong: #cdd4e4;
+  --ink: #0f1b3d;
+  --ink-muted: #545f80;
+  --ink-faint: #8e97b2;
+  --accent: #ff6a3d;
+  --accent-hover: #f2542a;
+  --accent-soft: #fff0e9;
+  --accent-ink: #c2410c;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #080e22;
+  --surface: #10193a;
+  --surface-2: #17224a;
+  --line: #223062;
+  --line-strong: #2f3f78;
+  --ink: #eef1fb;
+  --ink-muted: #a7b0cf;
+  --ink-faint: #6e7aa3;
+  --accent: #ff7a52;
+  --accent-hover: #ff8e6b;
+  --accent-soft: #3a1f25;
+  --accent-ink: #ffb59c;
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+  /* Soft sunset & dusk glows behind everything */
+  background-image:
+    radial-gradient(60rem 30rem at 110% -10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 0%, color-mix(in srgb, #4f63d8 10%, transparent), transparent 60%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  @apply font-display;
+}
+
+/* Frosted-glass card */
+@utility glass {
+  background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  box-shadow: 0 10px 40px -12px rgb(15 27 61 / 0.12), 0 1px 2px rgb(15 27 61 / 0.04);
+}
+
+@utility bg-sunset {
+  background-image: linear-gradient(120deg, var(--color-sunset-1) 0%, var(--color-sunset-2) 55%, var(--color-sunset-3) 100%);
+}
+
+@utility bg-dusk {
+  background-image:
+    radial-gradient(40rem 20rem at 85% 110%, rgb(255 106 61 / 0.35), transparent 60%),
+    linear-gradient(135deg, #0b1533 0%, #14245a 55%, #2b2466 100%);
+}
+
+@utility text-sunset {
+  background-image: linear-gradient(120deg, var(--color-sunset-1), var(--color-sunset-2) 55%, var(--color-sunset-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Inputs inside the search panel's labelled boxes */
+.field-input {
+  @apply w-full bg-transparent text-[15px] font-semibold text-ink outline-none placeholder:font-normal placeholder:text-ink-faint;
+}
+.stepper-btn {
+  @apply grid size-7 cursor-pointer place-items-center rounded-full border border-line text-ink-muted transition hover:border-accent hover:text-accent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* Print only the e-ticket */
+@media print {
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; }
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
