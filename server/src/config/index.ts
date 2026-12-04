@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto';
 /**
  * Central configuration. Every environment variable is read HERE and nowhere else,
  * so it is easy to see what the server depends on.
@@ -15,7 +16,10 @@ function resolveJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
   if (secret && secret !== 'change-me-to-a-long-random-string') return secret;
   if (isProduction) {
-    throw new Error('JWT_SECRET must be set to a strong random value in production.');
+    // No secret configured (e.g. a container without .env): use a random one so the app still starts safely.
+    // Logins are invalidated on restart; set JWT_SECRET to keep them.
+    console.warn('[config] JWT_SECRET not set — generated a random secret for this run.');
+    return randomBytes(48).toString('hex');
   }
   console.warn('[config] JWT_SECRET not set — using an insecure development secret.');
   return 'dev-only-insecure-secret';
